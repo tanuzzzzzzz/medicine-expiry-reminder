@@ -1,35 +1,49 @@
-### 1. Clone the repository
+# Medicine Expiry Reminder
+
+A Python app for tracking medicine quantities and expiry dates. Open the dashboard to see which entries have expired and which are due in the next seven days.
+
+**[View the source](app.py)** · Built with Python, Streamlit and SQLite
+
+## What you can do
+
+- Add a medicine with its name, quantity and expiry date.
+- Search by part of a name, ignoring capitalization.
+- Edit a record or delete it when it leaves your inventory.
+
+The dashboard counts **records**, so one entry with a quantity of 12 counts once. Searching filters the list while the dashboard continues to show the full inventory.
+
+## Run locally
+
+With Git and Python 3.11 installed, run these commands in a macOS or Linux terminal.
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Open the project folder
-
-```bash
+git clone https://github.com/tanuzzzzzzz/medicine-expiry-reminder.git
 cd medicine-expiry-reminder
-```
-
-### 3. Create a virtual environment
-
-```bash
 python3 -m venv .venv
-```
-
-### 4. Activate the environment
-
-```bash
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 5. Install dependencies
+On Windows, use `py -3.11 -m venv .venv` and activate with `.\.venv\Scripts\Activate.ps1` in PowerShell.
 
-```bash
-pip install -r requirements.txt
-```
+## Try the dashboard
 
-### 6. Run the application
+Start with an empty inventory and add these sample records.
 
-```bash
-streamlit run app.py
-```
+| Name | Expiry date | Expected label |
+| --- | --- | --- |
+| Sample A | Yesterday | Expired |
+| Sample B | Today | Expiring Soon |
+| Sample C | 7 days from today | Expiring Soon |
+| Sample D | 8 days from today | Safe |
+
+The dashboard should show **4 total**, **1 expired**, **2 expiring soon** and **1 safe**. Search for `sample c` and move its expiry date to yesterday. The expired count should rise to 2.
+
+## How it works
+
+[app.py](app.py) creates a SQLite database named `medicines.db` on first run. It uses parameterized SQL for inserts, updates and deletes. Each time the app runs, it compares the stored dates with the current date on the machine running Streamlit.
+
+Reminders appear in the dashboard only. The “Safe” label means the recorded expiry date is more than seven days away. It does not assess whether a medicine is safe to use.
+
+The app uses one database per installation with no separate user accounts. Use fictional entries on shared deployments. The local database is excluded from Git.
