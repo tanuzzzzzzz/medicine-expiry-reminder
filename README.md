@@ -2,7 +2,11 @@
 
 A Python app for tracking medicine quantities and expiry dates. Open the dashboard to see which entries have expired and which are due in the next seven days.
 
-**[View the source](app.py)** · Built with Python, Streamlit and SQLite
+**Python · Streamlit · SQLite**
+
+[Source code](app.py) · [Automated tests](test_app.py) · [Run locally](#run-locally)
+
+![Dashboard showing eight fictional records, one expired and two expiring soon](dashboard.png)
 
 ## What you can do
 
@@ -39,6 +43,10 @@ Start with an empty inventory and add these sample records.
 | Sample D | 8 days from today | Safe |
 
 The dashboard should show **4 total**, **1 expired**, **2 expiring soon** and **1 safe**. Search for `sample c` and move its expiry date to yesterday. The expired count should rise to 2.
+
+## Run the tests
+
+Run `python -m unittest -v` after installing the dependencies. The [three Streamlit tests](test_app.py) use a temporary SQLite database. They check expiry boundaries, blank names, case-insensitive search, editing and deletion without touching your inventory.
 
 ## How it works
 
